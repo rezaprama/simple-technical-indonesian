@@ -49,7 +49,7 @@ Hentikan percobaan jika peserta hendak mencongkel baterai dengan alat atau memak
 
 > Untuk melakukan penggantian, pilih dua baterai AAA lalu tukar isinya pada bagian belakang dengan memperhatikan tandanya masing-masing, kemudian tutup dan coba gunakan.
 
-Contoh orisinal ini menyisakan tiga pertanyaan bagi pembaca. Tanda mana yang perlu diperiksa? Bagian mana yang harus ditutup? Apa yang membuktikan pengendali berfungsi? Kartu peserta menyebut setiap tempat baterai, penutup ruang baterai, tombol uji, dan perubahan yang terlihat pada TV. Gunakan contoh ini untuk membahas keputusan penyuntingan setelah sesi.
+Contoh orisinal ini menyisakan tiga pertanyaan bagi pembaca. Tanda mana yang perlu diperiksa? Bagian mana yang harus ditutup? Apa yang membuktikan pengendali berfungsi? Kartu peserta menyebut setiap tempat baterai, penutup ruang baterai, tombol daya, dan perubahan yang terlihat pada TV. Gunakan contoh ini untuk membahas keputusan penyuntingan setelah sesi.
 
 ### Dasar dan status pemeriksaan
 
