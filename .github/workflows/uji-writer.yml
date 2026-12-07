@@ -1,0 +1,50 @@
+name: Uji bahan LibreOffice Writer
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ekspor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Siapkan Writer dan alat baca PDF
+        run: |
+          if ! command -v libreoffice >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libreoffice-writer poppler-utils
+          fi
+          libreoffice --version
+      - name: Periksa halaman sumber dan halaman hasil
+        shell: bash
+        run: |
+          set -euo pipefail
+          workdir="$(mktemp -d)"
+          mkdir "$workdir/semua" "$workdir/pilihan"
+          source_file=uji/bahan-tiga-halaman.odt
+          writer=(libreoffice "-env:UserInstallation=file://$workdir/profil" --headless)
+          "${writer[@]}" --convert-to pdf:writer_pdf_Export --outdir "$workdir/semua" "$source_file"
+          "${writer[@]}" --convert-to 'pdf:writer_pdf_Export:{"PageRange":{"type":"string","value":"2"}}' --outdir "$workdir/pilihan" "$source_file"
+          original="$workdir/semua/bahan-tiga-halaman.pdf"
+          result="$workdir/pilihan/bahan-tiga-halaman.pdf"
+          test "$(LC_ALL=C pdfinfo "$original" | awk '/^Pages:/ {print $2}')" = 3
+          test "$(LC_ALL=C pdfinfo "$result" | awk '/^Pages:/ {print $2}')" = 1
+          markers=(A17 K42 M83)
+          for page in 1 2 3; do
+            pdftotext -f "$page" -l "$page" "$original" "$workdir/page-$page.txt"
+            grep -F "Penanda ${markers[page-1]}" "$workdir/page-$page.txt"
+          done
+          pdftotext "$result" "$workdir/result.txt"
+          grep -F "Catatan pemeriksaan" "$workdir/result.txt"
+          grep -F "Penanda K42" "$workdir/result.txt"
+          if grep -E 'A17|M83' "$workdir/result.txt"; then
+            exit 1
+          fi
